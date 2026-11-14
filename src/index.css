@@ -1,0 +1,469 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #173F45;
+  --primary-light: #287C78;
+  --accent: #D6A96C;
+  --background: #F7F6F1;
+  --white: #FFFFFF;
+  --text: #293B3D;
+  --muted: #788486;
+  --border: #E5E8E3;
+  --danger: #D9534F;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: Arial, sans-serif;
+  transition: 0.2s ease;
+}
+
+input, select, textarea {
+  font-family: Arial, sans-serif;
+}
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+  background-color: var(--white);
+  padding: 19px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary-light);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.login-btn {
+  padding: 10px 19px;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.login-btn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.register-btn {
+  padding: 11px 21px;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.register-btn:hover {
+  background-color: var(--primary-light);
+}
+
+/* WISHLIST COUNT */
+
+.wishlist-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50px;
+  margin-left: 6px;
+  padding: 2px 6px;
+}
+
+/* ==============================
+   COMMON CONTAINER
+============================== */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 45px auto;
+}
+
+/* ==============================
+   HEADINGS
+============================== */
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.primary-btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-light);
+}
+
+.secondary-btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--primary);
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.secondary-btn:hover {
+  background-color: #C79857;
+}
+
+.delete-btn {
+  background-color: var(--danger);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background-color: #B93E3A;
+}
+
+/* ==============================
+   ROOM GRID
+============================== */
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ==============================
+   ROOM CARD
+============================== */
+
+.room-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: 0.2s ease;
+}
+
+.room-card:hover {
+  box-shadow: 0 8px 22px rgba(23, 63, 69, 0.09);
+  border-color: #CBDAD6;
+}
+
+.room-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.room-info {
+  padding: 21px;
+}
+
+.room-info h3 {
+  font-size: 19px;
+  margin-bottom: 11px;
+  color: var(--primary);
+}
+
+.room-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 9px;
+  line-height: 1.6;
+}
+
+.room-price {
+  color: var(--primary-light);
+  font-size: 22px;
+  font-weight: bold;
+  margin: 14px 0;
+}
+
+.room-price small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: normal;
+}
+
+/* ==============================
+   FORMS
+============================== */
+
+.form-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 35px;
+  background-color: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px rgba(23, 63, 69, 0.05);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  background-color: #FCFCFA;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(40, 124, 120, 0.10);
+}
+
+.form-container button {
+  width: 100%;
+}
+
+/* ==============================
+   WISHLIST
+============================== */
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ==============================
+   ROOM DETAILS
+============================== */
+
+.details-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 45px auto;
+  background-color: var(--white);
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.details-container img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.details-container h2 {
+  color: var(--primary);
+  margin: 20px 0;
+}
+
+/* ==============================
+   HOME HERO
+============================== */
+
+.hero {
+  background-color: var(--primary);
+  color: white;
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+  color: #E2EBE8;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 28px;
+  margin-top: 60px;
+}
+
+.footer p {
+  color: #DCE7E4;
+  font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+  .room-grid,
+  .wishlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .room-grid,
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-container {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-buttons {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .form-container {
+    width: 90%;
+    padding: 25px;
+  }
+
+  .details-container {
+    padding: 20px;
+  }
+
+}
