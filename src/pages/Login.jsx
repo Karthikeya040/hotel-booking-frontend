@@ -1,10 +1,11 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import api from "../services/api";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,7 +15,7 @@ function Login() {
 
     try {
       const response = await api.get(
-        `/users?email=${email}&password=${password}`
+        `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
       );
 
       if (response.data.length > 0) {
@@ -24,14 +25,19 @@ function Login() {
         );
 
         alert("Login successful!");
-        navigate("/");
+
+        // Return to the page the user wanted to access
+        const redirectPath = location.state?.from || "/";
+
+        navigate(redirectPath, { replace: true });
+
       } else {
         alert("Invalid email or password.");
       }
 
     } catch (error) {
       console.log("Login error", error);
-      alert("Unable to login.");
+      alert("Unable to login. Please try again.");
     }
   }
 
@@ -85,6 +91,7 @@ function Login() {
         marginTop: "20px"
       }}>
         Don't have an account?{" "}
+
         <Link to="/register" style={{ color: "#b58b50" }}>
           Register
         </Link>

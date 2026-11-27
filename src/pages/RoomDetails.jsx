@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import api from "../services/api";
 import { addToWishlist } from "../features/wishlistSlice";
@@ -8,6 +8,8 @@ import { addToWishlist } from "../features/wishlistSlice";
 function RoomDetails() {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [room, setRoom] = useState(null);
   const [showBooking, setShowBooking] = useState(false);
@@ -19,7 +21,6 @@ function RoomDetails() {
   const [bookingMessage, setBookingMessage] = useState("");
   const [bookingId, setBookingId] = useState("");
 
-  // Today's date in local time
   const today = new Date();
   const minDate =
     `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -42,7 +43,24 @@ function RoomDetails() {
     alert("Room added to Wishlist!");
   }
 
-  // Calculate number of nights
+  // Check login before opening booking
+  function handleBookRoom() {
+    const user = localStorage.getItem("user");
+
+    if (!user) {
+      alert("Please login or register to book a room.");
+
+      navigate("/login", {
+        state: { from: location.pathname }
+      });
+
+      return;
+    }
+
+    setShowBooking(!showBooking);
+    setBookingMessage("");
+  }
+
   const nights =
     checkIn && checkOut
       ? Math.round(
@@ -55,6 +73,19 @@ function RoomDetails() {
   const totalPrice = nights > 0 ? nights * Number(room?.price) : 0;
 
   async function handleBooking() {
+    // Check login again before confirming booking
+    const user = localStorage.getItem("user");
+
+    if (!user) {
+      alert("Please login to confirm your booking.");
+
+      navigate("/login", {
+        state: { from: location.pathname }
+      });
+
+      return;
+    }
+
     if (!checkIn || !checkOut) {
       alert("Please select check-in and check-out dates.");
       return;
@@ -155,10 +186,7 @@ function RoomDetails() {
 
           <button
             className="primary-btn"
-            onClick={() => {
-              setShowBooking(!showBooking);
-              setBookingMessage("");
-            }}
+            onClick={handleBookRoom}
             disabled={!room.available}
           >
             Book Room
@@ -169,8 +197,6 @@ function RoomDetails() {
           </Link>
 
         </div>
-
-        {/* BOOKING SECTION */}
 
         {showBooking && (
           <div style={{
@@ -239,8 +265,6 @@ function RoomDetails() {
 
             </div>
 
-            {/* PRICE DETAILS */}
-
             {nights > 0 && (
               <div style={{
                 marginTop: "25px",
@@ -252,9 +276,7 @@ function RoomDetails() {
                 <h3>Booking Summary</h3>
 
                 <p>Hotel: {room.name}</p>
-
                 <p>Price per night: ₹{room.price}</p>
-
                 <p>Number of nights: {nights}</p>
 
                 <h3>Total Amount: ₹{totalPrice}</h3>
@@ -291,7 +313,6 @@ function RoomDetails() {
         )}
 
       </div>
-
     </div>
   );
 }
