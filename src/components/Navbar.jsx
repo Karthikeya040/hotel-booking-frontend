@@ -1,10 +1,12 @@
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 function Navbar() {
-
   const wishlist = useSelector((state) => state.wishlist.rooms);
+  const location = useLocation();
+
+  const isLoggedIn = Boolean(localStorage.getItem("user"));
 
   return (
     <nav className="navbar">
@@ -30,13 +32,21 @@ function Navbar() {
         </div>
 
         <div className="nav-buttons">
-          <Link to="/login" className="login-btn">
-            Login
-          </Link>
+          {isLoggedIn ? (
+            <Link to="/logout" className="login-btn">
+              Logout
+            </Link>
+          ) : (
+            <>
+              <Link to="/login" className="login-btn">
+                Login
+              </Link>
 
-          <Link to="/register" className="register-btn">
-            Register
-          </Link>
+              <Link to="/register" className="register-btn">
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
       </div>
